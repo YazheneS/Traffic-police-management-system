@@ -3,8 +3,8 @@ const mysql = require('mysql2');
 // Create a connection pool
 const db = mysql.createPool({
   host: 'localhost',           // MySQL server host
-  user: 'root',       // replace with your MySQL username (e.g., root)
-  password: 'Yamica@1234',   // replace with your MySQL password
+  user: 'Tanishka',       // replace with your MySQL username (e.g., root)
+  password: 'Tanishka@2530',   // replace with your MySQL password
   database: 'traffic_management', // database name
   waitForConnections: true,
   connectionLimit: 10,

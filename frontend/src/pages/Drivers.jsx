@@ -34,17 +34,22 @@ function Drivers() {
   };
 
   return (
-    <section className="drivers-module">
-      <div className="page-header">
-        <h1>Driver Management</h1>
-        <p className="drivers-subtitle">Register and manage driver records</p>
+    <section className="drivers-panel">
+      <div className="drivers-header">
+        <div>
+          <p className="section-tag">Registry control</p>
+          <h2>Driver Management</h2>
+          <p className="drivers-subtitle">
+            Keep driver details clean and up to date.
+          </p>
+        </div>
+        <div className="pill-count">{drivers.length} registered drivers</div>
       </div>
 
-      <div className="module-card form-card">
+      <div className="drivers-layout">
         <DriverForm onDriverAdded={handleDriverAdded} />
-      </div>
 
-      <div className="module-card records-card">
+        <div className="list-panel">
           <div className="list-header">
             <h3>Active Driver Records</h3>
             {isLoading ? <span className="pill-count">Refreshing...</span> : null}
@@ -58,30 +63,19 @@ function Drivers() {
             </div>
           ) : null}
 
-          {!isLoading && drivers.length > 0 ? (
-            <div className="table-wrapper">
-              <table className="drivers-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>License Number</th>
-                    <th>Phone</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {drivers.map((driver) => (
-                    <tr key={driver.id ?? driver.driver_id}>
-                      <td>{driver.id ?? driver.driver_id}</td>
-                      <td>{driver.name}</td>
-                      <td>{driver.license_number}</td>
-                      <td>{driver.phone}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
+          <div className="driver-grid">
+            {drivers.map((driver) => (
+              <article className="driver-card" key={driver.id ?? driver.driver_id}>
+                <div className="driver-card-header">
+                  <h4>{driver.name}</h4>
+                  <span className="license-badge">{driver.license_number}</span>
+                </div>
+                <p className="driver-meta">Phone: {driver.phone}</p>
+                <p className="driver-meta">Driver ID: #{driver.id ?? driver.driver_id}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
