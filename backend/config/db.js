@@ -1,24 +1,19 @@
 const mysql = require('mysql2');
 
-// Create a connection pool
-const db = mysql.createPool({
-  host: 'localhost',           // MySQL server host
-  user: 'Tanishka',       // replace with your MySQL username (e.g., root)
-  password: 'Tanishka@2530',   // replace with your MySQL password
-  database: 'traffic_management', // database name
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0
+const connection = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: 'Monica$2006n',
+  database: 'traffic_management',
+  port: 3307
 });
 
-// Test the connection
-db.getConnection((err, connection) => {
+connection.connect((err) => {
   if (err) {
     console.error('Database connection failed:', err.message);
   } else {
-    console.log('Connected to MySQL database successfully!');
-    connection.release(); // release connection back to pool
+    console.log('Database connected successfully');
   }
 });
 
-module.exports = db;
+module.exports = connection;

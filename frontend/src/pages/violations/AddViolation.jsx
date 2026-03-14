@@ -19,11 +19,11 @@ export default function AddViolation() {
   };
 
   return (
-    <div className="module-card">
+    <div style={{ padding: "30px" }}>
       <h2>Add Violation</h2>
-      <form onSubmit={handleSubmit} className="driver-form">
-        <div className="field">
-          <label>Violation Type:</label>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Violation Type:</label><br />
           <input
             type="text"
             value={violation_type}
@@ -32,8 +32,9 @@ export default function AddViolation() {
             required
           />
         </div>
-        <div className="field">
-          <label>Fine Amount (Rs):</label>
+        <br />
+        <div>
+          <label>Fine Amount (₹):</label><br />
           <input
             type="number"
             value={fine_amount}
@@ -42,11 +43,10 @@ export default function AddViolation() {
             required
           />
         </div>
-        <button className="submit-btn" type="submit">
-          Add Violation
-        </button>
+        <br />
+        <button type="submit">Add Violation</button>
       </form>
-      {message && <p className="feedback success">{message}</p>}
+      {message && <p style={{ color: "green" }}>{message}</p>}
     </div>
   );
 }

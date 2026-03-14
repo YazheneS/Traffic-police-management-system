@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  getViolations,
-  deleteViolation,
-} from "../../services/violationService";
+import { getViolations, deleteViolation } from "../../services/violationService";
 
 export default function ViolationList() {
   const [violations, setViolations] = useState([]);
@@ -22,14 +19,14 @@ export default function ViolationList() {
   }, []);
 
   return (
-    <div className="module-card">
+    <div style={{ padding: "30px" }}>
       <h2>Violation List</h2>
-      <table className="drivers-table">
+      <table border="1" cellPadding="10">
         <thead>
           <tr>
             <th>ID</th>
             <th>Violation Type</th>
-            <th>Fine Amount (Rs)</th>
+            <th>Fine Amount (₹)</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -45,10 +42,7 @@ export default function ViolationList() {
                 <td>{v.violation_type}</td>
                 <td>{v.fine_amount}</td>
                 <td>
-                  <button
-                    className="danger-btn"
-                    onClick={() => handleDelete(v.violation_id)}
-                  >
+                  <button onClick={() => handleDelete(v.violation_id)}>
                     Delete
                   </button>
                 </td>

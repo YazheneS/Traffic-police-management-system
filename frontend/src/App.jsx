@@ -1,11 +1,14 @@
-import "./App.css";
-import Drivers from "./pages/Drivers";
+import AddViolation from "./pages/violations/AddViolation";
+import ViolationList from "./pages/violations/ViolationList";
 
 function App() {
   return (
-    <main className="drivers-page-container">
-      <Drivers />
-    </main>
+    <div>
+      <h1>Traffic Management System</h1>
+      <AddViolation />
+      <hr />
+      <ViolationList />
+    </div>
   );
 }
 
