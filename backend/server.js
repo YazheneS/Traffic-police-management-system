@@ -1,36 +1,39 @@
-const express = require('express');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
 const app = express();
 
-<<<<<<< HEAD
-=======
 require("./config/db");
 const challanRoutes = require("./routes/challanRoutes");
 const driverRoutes = require("./routes/driverRoutes");
 const violationRoutes = require("./routes/violationRoutes");
 const vehicleRoutes = require("./routes/vehicleRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
->>>>>>> 7405b1e (Integrate all module branches into one unified project)
 app.use(cors());
+
 app.use(express.json());
 
-<<<<<<< HEAD
-// Import routes
-const violationRoutes = require('./routes/violationRoutes');
-=======
 app.use("/api/challan", challanRoutes);
+app.use("/api/challans", challanRoutes);
 app.use("/api/drivers", driverRoutes);
 app.use("/api/violations", violationRoutes);
 app.use("/api/vehicles", vehicleRoutes);
->>>>>>> 7405b1e (Integrate all module branches into one unified project)
+app.use("/api/payments", paymentRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
-// Use routes
-app.use('/violations', violationRoutes);
+const PORT = process.env.PORT || 5000;
 
-app.get('/', (req, res) => {
-  res.send('Traffic Management Backend Running');
+const server = app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
 
-app.listen(5000, () => {
-  console.log('Server running on port 5000');
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`Port ${PORT} is already in use. Stop the other process or run with a different PORT.`);
+    process.exit(1);
+  }
+
+  console.error("Server failed to start:", err.message);
+  process.exit(1);
 });
