@@ -8,6 +8,7 @@ Unified team integration branch containing all module work:
 - `vehicle-module` (ported and fixed because source branch had unrelated history)
 - `main`
 
+<<<<<<< HEAD
 ## Team Module Split (5 Members)
 
 1. Driver Management
@@ -37,6 +38,8 @@ Unified team integration branch containing all module work:
 
 Use feature branches and merge through pull requests only.
 
+=======
+>>>>>>> 7405b1e (Integrate all module branches into one unified project)
 ## Tech Stack
 
 - Frontend: React + Vite
@@ -49,6 +52,7 @@ Use feature branches and merge through pull requests only.
 - `frontend/` React app
 - `database/schema.sql` database schema
 
+<<<<<<< HEAD
 Frontend module structure:
 
 - `frontend/src/pages/Dashboard.jsx`
@@ -84,16 +88,32 @@ Frontend module structure:
 - Override with environment variables in backend runtime:
   - `APP_USERNAME`
   - `APP_PASSWORD`
+=======
+## Backend API Routes
+
+- `POST /api/challan/add`
+- `GET|POST /api/drivers`
+- `GET|POST|PUT|DELETE /api/violations`
+- `GET|POST /api/vehicles`
+>>>>>>> 7405b1e (Integrate all module branches into one unified project)
 
 ## Setup
 
 1. Import `database/schema.sql` into MySQL.
 2. Configure DB environment variables (optional, defaults are provided):
+<<<<<<< HEAD
    - `DB_HOST`
    - `DB_USER`
    - `DB_PASSWORD`
    - `DB_NAME`
    - `DB_PORT`
+=======
+	- `DB_HOST`
+	- `DB_USER`
+	- `DB_PASSWORD`
+	- `DB_NAME`
+	- `DB_PORT`
+>>>>>>> 7405b1e (Integrate all module branches into one unified project)
 3. Install dependencies:
 
 ```bash
@@ -126,4 +146,7 @@ Vite proxy is configured so frontend API calls to `/api/*` route to `http://loca
 
 - `node_modules` is ignored and removed from git tracking.
 - Vehicle module backend/frontend was fixed and normalized to match existing schema and route conventions.
+<<<<<<< HEAD
 - Module ownership is split by domain, not by frontend/backend, to reduce conflicts.
+=======
+>>>>>>> 7405b1e (Integrate all module branches into one unified project)
