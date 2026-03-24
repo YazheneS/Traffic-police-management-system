@@ -3,7 +3,6 @@ node_modules/
 backend/node_modules/
 frontend/node_modules/
 
-<<<<<<< HEAD
 # Build and cache outputs
 build/
 dist/
@@ -13,18 +12,11 @@ frontend/dist/
 frontend/.vite/
 .cache/
 .eslintcache
-=======
-# Build outputs
-build/
-dist/
-.vite/
->>>>>>> 7405b1e (Integrate all module branches into one unified project)
 
 # Environment files
 .env
 .env.*
 
-<<<<<<< HEAD
 # Logs and runtime files
 logs/
 *.log
@@ -47,13 +39,3 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
-=======
-# Logs
-*.log
-npm-debug.log*
-
-# OS and editor files
-.DS_Store
-.vscode/
-.idea/
->>>>>>> 7405b1e (Integrate all module branches into one unified project)
