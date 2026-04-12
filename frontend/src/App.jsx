@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Drivers from "./pages/Drivers";
 import Vehicles from "./pages/Vehicles";
 import Violations from "./pages/Violations";
+import Officers from "./pages/officers/Officers";
 import Challans from "./pages/Challans";
 import Payments from "./pages/Payments";
 import Login from "./pages/Login";
@@ -41,6 +42,7 @@ function App() {
     if (activeSection === "drivers") return <Drivers />;
     if (activeSection === "vehicles") return <Vehicles />;
     if (activeSection === "violations") return <Violations />;
+    if (activeSection === "officers") return <Officers />;
     if (activeSection === "challans") return <Challans />;
     if (activeSection === "payments") return <Payments />;
     return <Dashboard />;

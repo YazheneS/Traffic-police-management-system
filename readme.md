@@ -19,10 +19,13 @@ Unified team integration branch containing all module work:
 3. Violation Management
    - Tables: `violation`
    - Files: `frontend/src/pages/violations/*`, `backend/routes/violationRoutes.js`
-4. Challan Management
+4. Officer Management
+   - Tables: `officer`
+   - Files: `frontend/src/pages/officers/*`, `backend/routes/officerRoutes.js`
+5. Challan Management
    - Tables: `challan`
    - Files: `frontend/src/pages/challans/*`, `backend/routes/challanRoutes.js`
-5. Payment + Dashboard
+6. Payment + Dashboard
    - Tables: `payment`
    - Files: `frontend/src/pages/payments/*`, `frontend/src/pages/Dashboard.jsx`, `backend/routes/paymentRoutes.js`, `backend/routes/dashboardRoutes.js`
 
@@ -55,6 +58,7 @@ Frontend module structure:
 - `frontend/src/pages/Drivers.jsx`
 - `frontend/src/pages/Vehicles.jsx`
 - `frontend/src/pages/Violations.jsx`
+- `frontend/src/pages/Officers.jsx`
 - `frontend/src/pages/Challans.jsx`
 - `frontend/src/pages/Payments.jsx`
 - `frontend/src/components/Navbar.jsx`
@@ -66,6 +70,7 @@ Frontend module structure:
 - `POST /api/challan/add` (legacy-compatible)
 - `GET|POST /api/challans`
 - `GET|POST /api/drivers`
+- `GET|POST /api/officers`
 - `PUT /api/drivers/:id`
 - `GET|POST|PUT|DELETE /api/violations`
 - `GET|POST /api/vehicles`

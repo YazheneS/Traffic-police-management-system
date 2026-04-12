@@ -1,0 +1,232 @@
+# TRAFFIC MANAGEMENT SYSTEM
+## DBMS PROJECT REPORT
+
+## 1. Problem Statement
+Traffic police operations involve multiple connected records: drivers, vehicles, violations, challans, officers, and payments. In manual systems, these records are scattered and hard to track, causing redundancy, delayed challan processing, and weak auditability. This project builds a centralized DBMS-backed web system that stores and links all traffic enforcement data with integrity constraints and query-ready structure.
+
+## 2. Objectives
+1. Design a normalized relational database for traffic management.
+2. Model real-world entities and relationships using ER design.
+3. Implement ER-to-relational mapping with proper keys and constraints.
+4. Support core operations: add/list/update/delete for major modules.
+5. Generate challans and record payments with traceable history.
+6. Provide dashboard-level summary data for administration.
+7. Integrate backend APIs with a frontend interface.
+
+## 3. System Scope
+1. User registration and login.
+2. Driver management.
+3. Vehicle management with driver linkage.
+4. Violation and fine catalog management.
+5. Challan creation using vehicle + violation + officer references.
+6. Payment recording against challans.
+7. Dashboard summary (total challans, total collection, unpaid challans).
+
+## 4. Database Design
+### 4.1 Entity Set
+1. users
+2. driver
+3. vehicle
+4. officer
+5. violation
+6. challan
+7. payment
+
+### 4.2 ER Diagram (Conceptual, Chen style mapping equivalent)
+The model follows the same ER idea as the reference diagrams: entities with attributes and cardinalities between them.
+
+```mermaid
+erDiagram
+    USERS {
+        INT user_id PK
+        VARCHAR username UK
+        VARCHAR password_hash
+        VARCHAR full_name
+        VARCHAR role
+        TIMESTAMP created_at
+    }
+
+    DRIVER {
+        INT driver_id PK
+        VARCHAR name
+        VARCHAR license_number UK
+        VARCHAR phone
+        TEXT address
+    }
+
+    VEHICLE {
+        INT vehicle_id PK
+        VARCHAR vehicle_number UK
+        VARCHAR owner_name
+        VARCHAR vehicle_type
+        INT driver_id FK
+    }
+
+    OFFICER {
+        INT officer_id PK
+        VARCHAR name
+        VARCHAR badge_number UK
+        VARCHAR station
+        VARCHAR phone
+    }
+
+    VIOLATION {
+        INT violation_id PK
+        VARCHAR violation_type
+        DECIMAL fine_amount
+    }
+
+    CHALLAN {
+        INT challan_id PK
+        INT vehicle_id FK
+        INT violation_id FK
+        INT officer_id FK
+        DATE challan_date
+        VARCHAR status
+    }
+
+    PAYMENT {
+        INT payment_id PK
+        INT challan_id FK
+        DECIMAL amount
+        DATE payment_date
+        VARCHAR payment_method
+    }
+
+    DRIVER ||--o{ VEHICLE : assigned_to
+    VEHICLE ||--o{ CHALLAN : issued_for
+    VIOLATION ||--o{ CHALLAN : classified_as
+    OFFICER ||--o{ CHALLAN : created_by
+    CHALLAN ||--o{ PAYMENT : paid_through
+```
+
+### 4.3 Relational Mapping (ER to Relations)
+1. USERS(user_id PK, username UK, password_hash, full_name, role, created_at)
+2. DRIVER(driver_id PK, name, license_number UK, phone, address)
+3. VEHICLE(vehicle_id PK, vehicle_number UK, owner_name, vehicle_type, driver_id FK -> DRIVER.driver_id)
+4. OFFICER(officer_id PK, name, badge_number UK, station, phone)
+5. VIOLATION(violation_id PK, violation_type, fine_amount)
+6. CHALLAN(challan_id PK, vehicle_id FK -> VEHICLE.vehicle_id, violation_id FK -> VIOLATION.violation_id, officer_id FK -> OFFICER.officer_id, challan_date, status)
+7. PAYMENT(payment_id PK, challan_id FK -> CHALLAN.challan_id, amount, payment_date, payment_method)
+
+### 4.4 Relational Mapping Diagram (Table-level, like reference mapping image)
+```mermaid
+flowchart TB
+    DRIVER["DRIVER\nPK driver_id\nname\nlicense_number (UK)\nphone\naddress"]
+    VEHICLE["VEHICLE\nPK vehicle_id\nvehicle_number (UK)\nowner_name\nvehicle_type\nFK driver_id"]
+    OFFICER["OFFICER\nPK officer_id\nname\nbadge_number (UK)\nstation\nphone"]
+    VIOLATION["VIOLATION\nPK violation_id\nviolation_type\nfine_amount"]
+    CHALLAN["CHALLAN\nPK challan_id\nFK vehicle_id\nFK violation_id\nFK officer_id\nchallan_date\nstatus"]
+    PAYMENT["PAYMENT\nPK payment_id\nFK challan_id\namount\npayment_date\npayment_method"]
+    USERS["USERS\nPK user_id\nusername (UK)\npassword_hash\nfull_name\nrole\ncreated_at"]
+
+    DRIVER -->|1:N via driver_id| VEHICLE
+    VEHICLE -->|1:N via vehicle_id| CHALLAN
+    VIOLATION -->|1:N via violation_id| CHALLAN
+    OFFICER -->|1:N via officer_id| CHALLAN
+    CHALLAN -->|1:N via challan_id| PAYMENT
+```
+
+### 4.5 Constraints Implemented
+1. Primary key on each table.
+2. Unique constraints: users.username, driver.license_number, vehicle.vehicle_number, officer.badge_number.
+3. Foreign key constraints:
+   challan.vehicle_id -> vehicle.vehicle_id,
+   challan.violation_id -> violation.violation_id,
+   challan.officer_id -> officer.officer_id,
+   payment.challan_id -> challan.challan_id,
+   vehicle.driver_id -> driver.driver_id.
+4. Mandatory fields for identity and authentication (for example username, password_hash, name fields).
+
+## 5. Normalization Applied
+### 5.1 First Normal Form (1NF)
+1. All attributes are atomic.
+2. No repeating groups inside any single column.
+3. Each tuple is uniquely identifiable by a PK.
+
+### 5.2 Second Normal Form (2NF)
+1. Most relations have single-column primary keys.
+2. All non-key attributes depend fully on the key.
+3. No partial dependency exists.
+
+### 5.3 Third Normal Form (3NF)
+1. Violation details are separated in VIOLATION and referenced from CHALLAN.
+2. Officer details are separated in OFFICER and referenced from CHALLAN.
+3. Driver details are separated in DRIVER and referenced by VEHICLE.
+4. Payment records are separated in PAYMENT and linked to CHALLAN.
+5. Non-key attributes do not depend on other non-key attributes in the same table.
+
+Normalization conclusion: The schema is in 3NF for reduced redundancy, better update consistency, and strong referential integrity.
+
+## 6. Backend Details
+### 6.1 Technology
+1. Node.js
+2. Express.js
+3. MySQL (InnoDB)
+4. CORS + JSON REST APIs
+
+### 6.2 Backend Structure
+1. backend/config/db.js: database connection.
+2. backend/models/: SQL query layer.
+3. backend/controllers/: request handling and validation.
+4. backend/routes/: module-wise endpoints.
+5. backend/server.js: application bootstrap.
+
+### 6.3 API Endpoints
+1. Auth:
+   POST /api/auth/register,
+   POST /api/auth/login
+2. Drivers:
+   GET /api/drivers,
+   POST /api/drivers
+3. Vehicles:
+   GET /api/vehicles,
+   POST /api/vehicles
+4. Violations:
+   GET /api/violations,
+   POST /api/violations,
+   PUT /api/violations/:id,
+   DELETE /api/violations/:id
+5. Challans:
+   GET /api/challans,
+   POST /api/challans,
+   POST /api/challan/add (legacy path)
+6. Payments:
+   GET /api/payments,
+   POST /api/payments
+7. Dashboard:
+   GET /api/dashboard/summary
+
+### 6.4 Backend Logic Highlights
+1. Challan listing uses joins (challan + vehicle + violation + officer) for enriched output.
+2. Payment summary endpoint computes aggregate values used on dashboard.
+3. Input validation is applied in controllers for required fields.
+4. API uses HTTP status codes 200, 201, 400, 401, 409, 500.
+
+## 7. Frontend Details
+### 7.1 Technology
+1. React + Vite
+2. Axios for API calls
+3. Component-based modular pages
+
+### 7.2 Frontend Structure
+1. src/App.jsx: login gate + section rendering.
+2. src/components/: Navbar, Sidebar, reusable table/form UI.
+3. src/pages/: Dashboard, Drivers, Vehicles, Violations, Challans, Payments, Login.
+4. src/services/: API wrappers for auth, driver, vehicle, violation, challan, payment.
+
+### 7.3 Frontend Flow
+1. User logs in using Login page.
+2. Authenticated session is persisted in localStorage.
+3. Sidebar navigation switches module pages.
+4. Each page calls service functions to consume backend endpoints.
+5. Dashboard fetches aggregated summary and displays key metrics.
+
+## 8. Conclusion
+The Traffic Management System demonstrates complete DBMS lifecycle work: problem analysis, ER modeling, ER-to-relational mapping, normalization up to 3NF, and full-stack implementation. The design supports data consistency, maintainability, and operational reporting required in a real traffic enforcement workflow.
+
+## 9. Annexure
+1. Database schema: database/schema.sql
+2. Backend root: backend/
+3. Frontend root: frontend/
+4. Server entry: backend/server.js

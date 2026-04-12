@@ -1,14 +1,75 @@
 const db = require("../config/db");
 
 const addPayment = (payment, callback) => {
-  const sql =
-    "INSERT INTO payment (challan_id, amount, payment_date, payment_method) VALUES (?, ?, ?, ?)";
-  const paymentDate = payment.payment_date || new Date();
-  db.query(
-    sql,
-    [payment.challan_id, payment.amount, paymentDate, payment.payment_method],
-    callback,
-  );
+  db.getConnection((connectionError, connection) => {
+    if (connectionError) {
+      return callback(connectionError);
+    }
+
+    connection.beginTransaction((transactionError) => {
+      if (transactionError) {
+        connection.release();
+        return callback(transactionError);
+      }
+
+      const paymentDate = payment.payment_date || new Date();
+      const insertSql =
+        "INSERT INTO payment (challan_id, amount, payment_date, payment_method) VALUES (?, ?, ?, ?)";
+
+      connection.query(
+        insertSql,
+        [
+          payment.challan_id,
+          payment.amount,
+          paymentDate,
+          payment.payment_method,
+        ],
+        (insertError, insertResult) => {
+          if (insertError) {
+            return connection.rollback(() => {
+              connection.release();
+              callback(insertError);
+            });
+          }
+
+          const updateSql =
+            "UPDATE challan SET status = 'Paid' WHERE challan_id = ?";
+
+          connection.query(
+            updateSql,
+            [payment.challan_id],
+            (updateError, updateResult) => {
+              if (updateError) {
+                return connection.rollback(() => {
+                  connection.release();
+                  callback(updateError);
+                });
+              }
+
+              if (updateResult.affectedRows === 0) {
+                return connection.rollback(() => {
+                  connection.release();
+                  callback(new Error("Challan not found"));
+                });
+              }
+
+              connection.commit((commitError) => {
+                if (commitError) {
+                  return connection.rollback(() => {
+                    connection.release();
+                    callback(commitError);
+                  });
+                }
+
+                connection.release();
+                callback(null, insertResult);
+              });
+            },
+          );
+        },
+      );
+    });
+  });
 };
 
 const getPayments = (callback) => {

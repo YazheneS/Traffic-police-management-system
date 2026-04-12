@@ -3,6 +3,7 @@ const SECTIONS = [
   { key: "drivers", label: "Drivers", icon: "DR", meta: "Identity" },
   { key: "vehicles", label: "Vehicles", icon: "VH", meta: "Fleet" },
   { key: "violations", label: "Violations", icon: "VI", meta: "Rules" },
+  { key: "officers", label: "Officers", icon: "OF", meta: "Control" },
   { key: "challans", label: "Challans", icon: "CH", meta: "Enforcement" },
   { key: "payments", label: "Payments", icon: "PM", meta: "Collections" },
 ];

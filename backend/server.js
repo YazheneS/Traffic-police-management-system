@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const app = express();
@@ -10,6 +11,7 @@ const vehicleRoutes = require("./routes/vehicleRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const authRoutes = require("./routes/authRoutes");
+const officerRoutes = require("./routes/officerRoutes");
 
 app.use(cors());
 
@@ -23,6 +25,7 @@ app.use("/api/vehicles", vehicleRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/officers", officerRoutes);
 
 // Keep original module paths so friend modules run without logic changes.
 app.use("/drivers", driverRoutes);

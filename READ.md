@@ -15,6 +15,7 @@ Core functional modules:
 - Driver Management
 - Vehicle Management
 - Violation Management
+- Officer Management
 - Challan Management
 - Payments and Dashboard
 - Authentication (Register + Login)
@@ -134,6 +135,11 @@ Drivers:
 - `GET /api/drivers`
 - `POST /api/drivers`
 
+Officers:
+
+- `GET /api/officers`
+- `POST /api/officers`
+
 Vehicles:
 
 - `GET /api/vehicles`
@@ -150,6 +156,7 @@ Challans:
 
 - `POST /api/challan/add`
 - `POST /api/challans/add`
+- `GET /api/challans`
 
 Payments:
 
